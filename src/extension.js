@@ -1,6 +1,5 @@
 'use strict';
 
-const { randomBytes } = require('node:crypto');
 const vscode = require('vscode');
 const model = require('./boardModel');
 
@@ -114,7 +113,8 @@ class BoardEditorProvider {
   }
 
   html(webview) {
-    const token = randomBytes(32).toString('base64');
+    const bytes = globalThis.crypto.getRandomValues(new Uint8Array(32));
+    const token = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
     const scriptUri = webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri, 'media', 'board.js'));
     const styleUri = webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri, 'media', 'board.css'));
     return `<!doctype html>

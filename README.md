@@ -45,7 +45,7 @@ Download the beta VSIX and install it from the VS Code Extensions menu using
 **Install from VSIX…**, or run
 
 ```powershell
-code --install-extension polywick-markdown-kanban-0.1.3.vsix
+code --install-extension polywick-markdown-kanban-0.1.4.vsix
 ```
 
 If you installed beta 0.1.2 or earlier, uninstall
