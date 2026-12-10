@@ -4,6 +4,10 @@
   "description": "A Kanban board for VS Code that stores columns, cards, and notes in one Markdown file. Drag cards between columns or edit the Markdown directly.",
   "version": "0.1.3",
   "publisher": "PolywickStudio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PolywickStudio/vscode-singlefile-markdown-kanban.git"
+  },
   "homepage": "https://vscode.polywickstudio.net/#kanban",
   "bugs": {
     "url": "https://polywickstudio.net/contact/"
@@ -69,6 +73,6 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "vscode:prepublish": "npm test",
-    "package": "npx --yes @vscode/vsce@4.1.1 package --pre-release --allow-missing-repository"
+    "package": "npx --yes @vscode/vsce@4.1.1 package --pre-release"
   }
 }
