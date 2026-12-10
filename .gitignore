@@ -1,0 +1,6 @@
+*.vsix
+node_modules/
+dist/
+coverage/
+.vscode-test/
+*.log

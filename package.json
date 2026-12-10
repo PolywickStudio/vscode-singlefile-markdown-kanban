@@ -1,0 +1,74 @@
+{
+  "name": "polywick-markdown-kanban",
+  "displayName": "Polywick Single-File Markdown Kanban",
+  "description": "A Kanban board for VS Code that stores columns, cards, and notes in one Markdown file. Drag cards between columns or edit the Markdown directly.",
+  "version": "0.1.3",
+  "publisher": "PolywickStudio",
+  "homepage": "https://vscode.polywickstudio.net/#kanban",
+  "bugs": {
+    "url": "https://polywickstudio.net/contact/"
+  },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#04041a",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "kanban",
+    "markdown",
+    "task board",
+    "project management",
+    "polywick"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onCustomEditor:polywickMarkdownKanban.board"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "polywickMarkdownKanban.board",
+        "displayName": "Polywick Single-File Markdown Kanban",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "polywickMarkdownKanban.createBoard",
+        "title": "Create Kanban Board",
+        "category": "Polywick"
+      },
+      {
+        "command": "polywickMarkdownKanban.openBoard",
+        "title": "Open as Polywick Single-File Markdown Kanban"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "polywickMarkdownKanban.openBoard",
+          "when": "resourceExtname == .md",
+          "group": "navigation@20"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "vscode:prepublish": "npm test",
+    "package": "npx --yes @vscode/vsce@4.1.1 package --pre-release --allow-missing-repository"
+  }
+}
