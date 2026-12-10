@@ -41,7 +41,7 @@ Example:
 
 ## Install a packaged build
 
-Download the beta VSIX and install it from the VS Code Extensions menu using
+Download the `.vsix` asset from [GitHub Releases](https://github.com/PolywickStudio/vscode-singlefile-markdown-kanban/releases) and install it from the VS Code Extensions menu using
 **Install from VSIX…**, or run
 
 ```powershell
@@ -67,6 +67,7 @@ default.
 - Participate in VS Code save, autosave, undo, redo, and dirty-file handling.
 
 ## Support
+
 
 For installation help or bug reports, include the extension version, your VS Code
 version, and the steps to reproduce the issue in a [Polywick Studio product inquiry](https://polywickstudio.net/contact/).
