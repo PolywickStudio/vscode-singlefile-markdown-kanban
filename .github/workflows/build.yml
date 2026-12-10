@@ -1,0 +1,59 @@
+name: Build VSIX
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      filename: ${{ steps.package.outputs.filename }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test and package extension
+        id: package
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Release tag must match package.json version $version"
+            exit 1
+          fi
+          npm run package
+          filename="$(node -p "require('./package.json').name")-$version.vsix"
+          test -s "$filename"
+          echo "filename=$filename" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension-vsix
+          path: ${{ steps.package.outputs.filename }}
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.ref_type == 'tag' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: extension-vsix
+      - name: Publish installable pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILENAME: ${{ needs.build.outputs.filename }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$FILENAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --prerelease --title "Polywick Single-File Markdown Kanban $GITHUB_REF_NAME" \
+            --notes 'Download the .vsix asset below. In VS Code, run **Extensions: Install from VSIX…** and select the downloaded file. Then run **Polywick: Create Kanban Board**.'
