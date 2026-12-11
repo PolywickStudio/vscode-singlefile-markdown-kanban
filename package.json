@@ -2,7 +2,7 @@
   "name": "polywick-markdown-kanban",
   "displayName": "Polywick Single-File Markdown Kanban",
   "description": "A Kanban board for VS Code that stores columns, cards, and notes in one Markdown file. Drag cards between columns or edit the Markdown directly.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "publisher": "PolywickStudio",
   "repository": {
     "type": "git",
@@ -32,7 +32,7 @@
     "project management",
     "polywick"
   ],
-  "main": "./src/extension.js",
+  "browser": "./dist/extension.js",
   "activationEvents": [
     "onCustomEditor:polywickMarkdownKanban.board"
   ],
@@ -72,7 +72,8 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "vscode:prepublish": "npm test",
+    "build": "npx --yes esbuild@0.28.2 src/extension.js --bundle --platform=browser --format=cjs --external:vscode --outfile=dist/extension.js",
+    "vscode:prepublish": "npm test && npm run build",
     "package": "npx --yes @vscode/vsce@4.1.1 package --pre-release"
   }
 }

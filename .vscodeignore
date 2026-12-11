@@ -2,5 +2,6 @@
 .github/**
 .gitignore
 test/**
+src/**
 *.vsix
 node_modules/**

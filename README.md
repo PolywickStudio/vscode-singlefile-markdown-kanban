@@ -3,6 +3,8 @@
 Polywick Single-File Markdown Kanban is a local-first Visual Studio Code editor for a
 Kanban board stored in one Markdown file. Markdown remains the only source of
 truth: there is no database, account, sidecar file, or hidden board state.
+Version 0.1.5 runs in the web extension host in both desktop VS Code and VS Code
+for the Web. Users do not need to install Node.js.
 
 ## Markdown format
 
@@ -34,7 +36,7 @@ Example:
 
 ## Run from source
 
-1. Open this folder in VS Code.
+1. Run `npm run build` to bundle the web extension, then open this folder in VS Code.
 2. Press `F5` to launch an Extension Development Host.
 3. In that window, right-click a Markdown file and select
    **Open as Polywick Single-File Markdown Kanban**. You can also use **Open With...**.
@@ -45,7 +47,7 @@ Download the `.vsix` asset from [GitHub Releases](https://github.com/PolywickStu
 **Install from VSIX…**, or run
 
 ```powershell
-code --install-extension polywick-markdown-kanban-0.1.4.vsix
+code --install-extension ./polywick-markdown-kanban-0.1.5.vsix
 ```
 
 If you installed beta 0.1.2 or earlier, uninstall
